@@ -1,0 +1,17 @@
+name: agentsphere
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: local-only, POSTGRES_DB: agentsphere }
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    ports: ["4009:4009"]
+    environment:
+      DATABASE_URL: postgres://postgres:local-only@db:5432/agentsphere
+      APP_SECRET: local-practice-secret-change-me-online
+    depends_on: { db: { condition: service_healthy } }
+    mem_limit: 512m
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4009/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 15s, start_period: 30s }
+volumes: { data: {} }

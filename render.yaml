@@ -1,0 +1,14 @@
+# Put AgentSphere online on Render: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: agentsphere
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL # Render asks for this. Paste the Internal Database URL.
+        sync: false
+      - key: APP_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"

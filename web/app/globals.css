@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #13262b; --color-soft: #55696e; --color-line: #d5dfe0; --color-page: #eef3f3; --color-panel: #ffffff;
+  --color-pine: #0e3a40; --color-teal: #0b6f72; --color-wait: #9a5b00; --color-waitbg: #fff1d6; --color-stop: #b3261e; --color-stopbg: #fdeae8; --color-good: #1a6b3c; --color-goodbg: #e3f4e9;
+  --font-sans: "Public Sans Variable", system-ui, sans-serif; --font-head: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 650; letter-spacing: -0.01em; text-wrap: balance; }
+button { cursor: pointer; } button:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid #35a7a4; outline-offset: 2px; }
+@layer components {
+  .card { @apply bg-panel border border-line rounded-lg p-5; }
+  .field { @apply w-full bg-white border border-[#93a6a9] rounded-md px-3 py-2 text-[15px]; }
+  .btn { @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold bg-teal text-white hover:bg-pine whitespace-nowrap; }
+  .btn2 { @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-semibold border border-[#93a6a9] bg-white hover:bg-page whitespace-nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

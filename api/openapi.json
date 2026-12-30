@@ -1,0 +1,1546 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "AgentSphere API",
+  "version": "1.0.0",
+  "description": "Sign in first with POST /auth/login. The other calls then work on this page."
+ },
+ "servers": [
+  {
+   "url": "/api"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "session": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "as_session"
+   },
+   "apiKey": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "request_id": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "paths": {
+  "/auth/login": {
+   "post": {
+    "tags": [
+     "Sign in"
+    ],
+    "summary": "Sign in",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "email": "owner@quickcart.test",
+        "password": "Demo@1234"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/register": {
+   "post": {
+    "tags": [
+     "Sign in"
+    ],
+    "summary": "Create an organization",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "organization": "My Shop",
+        "name": "Yash",
+        "email": "me@example.com",
+        "password": "at-least-8"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/logout": {
+   "post": {
+    "tags": [
+     "Sign in"
+    ],
+    "summary": "Sign out",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   }
+  },
+  "/me": {
+   "get": {
+    "tags": [
+     "Sign in"
+    ],
+    "summary": "Who am I",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/dashboard": {
+   "get": {
+    "tags": [
+     "Dashboard"
+    ],
+    "summary": "Numbers for the home screen",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/agents": {
+   "get": {
+    "tags": [
+     "Agents"
+    ],
+    "summary": "List agents",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "Agents"
+    ],
+    "summary": "Create an agent",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "name": "Helper",
+        "prompt": "Help our customers.",
+        "provider": "demo",
+        "max_steps": 6,
+        "max_run_tokens": 8000,
+        "tools": [
+         "search_knowledge"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/agents/{id}": {
+   "get": {
+    "tags": [
+     "Agents"
+    ],
+    "summary": "One agent with its prompt versions",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   },
+   "put": {
+    "tags": [
+     "Agents"
+    ],
+    "summary": "Change agent settings",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "name": "Helper",
+        "tools": [
+         "calculator"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/agents/{id}/versions": {
+   "post": {
+    "tags": [
+     "Agents"
+    ],
+    "summary": "Write a new prompt version",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "body": "Be short.",
+        "note": "Shorter answers"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/agents/{id}/publish": {
+   "post": {
+    "tags": [
+     "Agents"
+    ],
+    "summary": "Make a version live (owner)",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "version": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tools": {
+   "get": {
+    "tags": [
+     "Tools"
+    ],
+    "summary": "List tools and their input rules",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/tools/{key}": {
+   "put": {
+    "tags": [
+     "Tools"
+    ],
+    "summary": "Switch a tool on or off (owner)",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "enabled": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tool-actions": {
+   "get": {
+    "tags": [
+     "Tools"
+    ],
+    "summary": "Tickets and emails made by agents",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/documents": {
+   "get": {
+    "tags": [
+     "Knowledge"
+    ],
+    "summary": "List documents",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "Knowledge"
+    ],
+    "summary": "Upload a document (.txt .md .pdf .docx, 2 MB)",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "name": "a.txt",
+        "content_base64": "SGVsbG8gdGhlcmUu"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/documents/{id}/reindex": {
+   "post": {
+    "tags": [
+     "Knowledge"
+    ],
+    "summary": "Read a document again",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/documents/{id}": {
+   "delete": {
+    "tags": [
+     "Knowledge"
+    ],
+    "summary": "Delete a document",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/runs": {
+   "get": {
+    "tags": [
+     "Runs"
+    ],
+    "summary": "List runs (20 per page)",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ]
+   }
+  },
+  "/agents/{id}/runs": {
+   "post": {
+    "tags": [
+     "Runs"
+    ],
+    "summary": "Ask an agent. Send an Idempotency-Key header to avoid doing it twice",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "maxLength": 100
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "input": "How many days for a refund?"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/runs/{id}": {
+   "get": {
+    "tags": [
+     "Runs"
+    ],
+    "summary": "One run with every step",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/runs/{id}/cancel": {
+   "post": {
+    "tags": [
+     "Runs"
+    ],
+    "summary": "Cancel a run",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/approvals": {
+   "get": {
+    "tags": [
+     "Approvals"
+    ],
+    "summary": "List approvals",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/approvals/{id}": {
+   "post": {
+    "tags": [
+     "Approvals"
+    ],
+    "summary": "Approve or reject",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "approve": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/usage": {
+   "get": {
+    "tags": [
+     "Usage"
+    ],
+    "summary": "Tokens, spending and simulated bill",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/usage/settings": {
+   "put": {
+    "tags": [
+     "Usage"
+    ],
+    "summary": "Change plan and spending limit",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "plan": "pro",
+        "spend_limit": 200
+       }
+      }
+     }
+    }
+   }
+  },
+  "/team": {
+   "get": {
+    "tags": [
+     "Team"
+    ],
+    "summary": "List members",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "Team"
+    ],
+    "summary": "Add a member",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "name": "Ravi",
+        "email": "ravi@example.com",
+        "password": "at-least-8",
+        "role": "operator"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/secrets": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "List secret names (never values)",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Save a secret",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "name": "OPENAI_API_KEY",
+        "value": "your-key-here"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/secrets/{name}": {
+   "delete": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Delete a secret",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/keys": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "List API keys",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Create an API key (shown once)",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "name": "Website",
+        "scopes": [
+         "runs:write",
+         "runs:read"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/keys/{id}/revoke": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Stop an API key",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/audit": {
+   "get": {
+    "tags": [
+     "Audit"
+    ],
+    "summary": "Who did what",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ]
+   }
+  },
+  "/admin/tenants": {
+   "get": {
+    "tags": [
+     "Platform admin"
+    ],
+    "summary": "List organizations",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/admin/tenants/{id}": {
+   "put": {
+    "tags": [
+     "Platform admin"
+    ],
+    "summary": "Suspend or activate",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "active": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/agents/{id}/runs": {
+   "post": {
+    "tags": [
+     "For other programs"
+    ],
+    "summary": "Ask an agent with an API key",
+    "responses": {
+     "2XX": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiKey": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "maxLength": 100
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {
+        "input": "How many days for a refund?"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/runs/{id}": {
+   "get": {
+    "tags": [
+     "For other programs"
+    ],
+    "summary": "Read a run with an API key",
+    "responses": {
+     "200": {
+      "description": "Worked"
+     },
+     "4XX": {
+      "description": "Refused, with a clear message",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiKey": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
